@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Details - Redesign Variant 3</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#0F172A", // Slate 900 - Bold dark
+                    accent: "#0EA5E9", // Sky 500 - Vibrant blue
+                    "accent-dark": "#0284C7",
+                    surface: "#FFFFFF",
+                    background: "#F8FAFC", // Slate 50
+                    border: "#E2E8F0", // Slate 200
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                },
+            },
+        },
+    };
+</script>
+<style>
+    html {
+        scroll-behavior: smooth;
+    }.custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #CBD5E1;
+        border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: #94A3B8;
+    }.nav-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .nav-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+</head>
+<body class="bg-background text-slate-900 font-sans antialiased flex h-screen overflow-hidden selection:bg-accent selection:text-white">
+<aside class="w-20 lg:w-64 bg-primary text-white flex-shrink-0 flex flex-col transition-all duration-300 z-30">
+<div class="h-16 flex items-center px-4 lg:px-6 border-b border-slate-800/50 bg-primary shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-accent/20 flex-shrink-0">
+                S
+            </div>
+<div class="hidden lg:block overflow-hidden">
+<span class="block font-bold text-sm tracking-wide leading-none">SIMCOE</span>
+<span class="block text-[10px] text-accent font-medium tracking-wider leading-none mt-1">GEOSCIENCE</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto nav-scrollbar py-6 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-accent transition-colors">dashboard</span>
+<span class="hidden lg:block">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-accent transition-colors">health_and_safety</span>
+<span class="hidden lg:block">HSE</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-accent transition-colors">construction</span>
+<span class="hidden lg:block">Equipment</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-accent transition-colors">local_shipping</span>
+<span class="hidden lg:block">Vehicles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-accent transition-colors">manage_accounts</span>
+<span class="hidden lg:block">HR Management</span>
+</a>
+<div class="my-4 border-t border-slate-800 mx-3"></div>
+<a class="flex items-center gap-3 px-3 py-3 text-sm font-medium bg-accent text-white rounded-lg shadow-lg shadow-accent/20 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_special</span>
+<span class="hidden lg:block">Projects</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-800/50 bg-primary">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-xs font-bold ring-2 ring-slate-800 shadow-md flex-shrink-0">SM</div>
+<div class="hidden lg:block overflow-hidden min-w-0">
+<p class="text-sm font-medium truncate text-white">Shahbaz Mirza</p>
+<p class="text-xs text-slate-400 truncate">Operations Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 bg-background h-screen overflow-hidden">
+<header class="h-16 bg-surface border-b border-border flex items-center justify-between px-6 z-20 shrink-0 shadow-sm">
+<div class="flex items-center text-sm font-medium text-slate-500">
+<a class="hover:text-accent transition-colors" href="#">Projects</a>
+<span class="material-symbols-outlined text-sm mx-2 text-slate-300">chevron_right</span>
+<span class="text-primary font-semibold">Nabitah A12 EL Project</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<div class="flex-1 flex overflow-hidden">
+<nav class="hidden md:flex w-64 flex-col bg-surface border-r border-border overflow-y-auto nav-scrollbar py-8 px-5 shrink-0 z-10">
+<div class="mb-8">
+<h1 class="text-xl font-bold text-primary tracking-tight leading-tight">Project Details</h1>
+<p class="text-xs text-slate-500 mt-2">SGAL-22-24250</p>
+</div>
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 pl-3">Navigation</h3>
+<div class="space-y-1">
+<a class="flex items-center justify-between group py-2.5 px-3 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all focus:bg-slate-100 focus:text-primary active:bg-slate-100" href="#specifications">
+<span class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-accent transition-colors"></span>
+                        Specifications
+                    </span>
+</a>
+<a class="flex items-center justify-between group py-2.5 px-3 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all focus:bg-slate-100 focus:text-primary" href="#production">
+<span class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-accent transition-colors"></span>
+                        Production Summary
+                    </span>
+</a>
+<a class="flex items-center justify-between group py-2.5 px-3 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all focus:bg-slate-100 focus:text-primary" href="#equipment">
+<span class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-accent transition-colors"></span>
+                        Equipment
+                    </span>
+</a>
+<a class="flex items-center justify-between group py-2.5 px-3 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all focus:bg-slate-100 focus:text-primary" href="#crew">
+<span class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-accent transition-colors"></span>
+                        Crew List
+                    </span>
+</a>
+<a class="flex items-center justify-between group py-2.5 px-3 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-primary transition-all focus:bg-slate-100 focus:text-primary" href="#daily-log">
+<span class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-accent transition-colors"></span>
+                        Daily Log
+                    </span>
+</a>
+</div>
+<div class="mt-auto pt-8">
+<div class="bg-primary rounded-xl p-5 text-white shadow-xl shadow-slate-900/10 ring-1 ring-black/5">
+<div class="flex justify-between items-start mb-4">
+<p class="text-xs font-bold text-slate-400 uppercase">Progress</p>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/20 text-green-400 border border-green-500/30">ACTIVE</span>
+</div>
+<div class="flex items-end gap-1 mb-2">
+<span class="text-3xl font-bold tracking-tight">76</span>
+<span class="text-sm font-medium text-slate-400 mb-1">%</span>
+</div>
+<div class="w-full bg-slate-700/50 rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-accent h-1.5 rounded-full shadow-[0_0_10px_rgba(14,165,233,0.5)]" style="width: 76%"></div>
+</div>
+<p class="text-[10px] text-slate-400">Completion expected in 4 days</p>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white border border-border rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">file_download</span>
+                         Export
+                     </button>
+<button class="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-accent text-white rounded-lg text-xs font-semibold hover:bg-accent-dark transition-colors shadow-sm shadow-accent/20">
+<span class="material-symbols-outlined text-sm">add</span>
+                         New Entry
+                     </button>
+</div>
+</div>
+</nav>
+<main class="flex-1 overflow-y-auto custom-scrollbar p-6 lg:p-10 scroll-smooth">
+<div class="max-w-5xl mx-auto space-y-16 pb-20">
+<section class="scroll-mt-8" id="specifications">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-blue-100 text-blue-700 rounded-lg">
+<span class="material-symbols-outlined text-xl">description</span>
+</div>
+<h2 class="text-xl font-bold text-primary">Survey Specifications</h2>
+</div>
+<div class="bg-surface rounded-2xl border border-border shadow-sm overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
+<div class="p-6 space-y-4">
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1">Grid / Property Name</p>
+<p class="text-base font-semibold text-slate-900">NAGR-Nabitah A12 EL</p>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1">Client Name</p>
+<p class="text-base font-semibold text-slate-900">Ma'aden (Saudi Arabia Mining Co.)</p>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1">Survey Type</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">Alpha IP</span>
+<span class="text-sm font-medium text-slate-700">@100m DPD</span>
+</div>
+</div>
+</div>
+<div class="p-6 space-y-4 bg-slate-50/50">
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1">Grid Location</p>
+<p class="text-sm font-medium text-slate-700 mb-1">~15km NE from Al Hamdhah</p>
+<p class="font-mono text-xs text-slate-500 bg-white border border-border rounded px-2 py-1 inline-block">UTM Zone 38N, 368308mE / 2115467mN</p>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1">Infinite Pole Coords</p>
+<p class="font-mono text-xs text-slate-500 bg-white border border-border rounded px-2 py-1 inline-block">362254mE / 2103760mN</p>
+</div>
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1">Contract Number</p>
+<p class="text-sm font-medium text-slate-700">SGAL-22-24250</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="scroll-mt-8" id="production">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-green-100 text-green-700 rounded-lg">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+</div>
+<h2 class="text-xl font-bold text-primary">Production Summary</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<div class="bg-primary rounded-xl p-5 text-white shadow-lg shadow-primary/20 relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">timeline</span>
+</div>
+<p class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Total Line Proposed</p>
+<p class="text-3xl font-bold">83 <span class="text-lg text-slate-400 font-medium">km</span></p>
+</div>
+<div class="bg-white rounded-xl p-5 border border-border shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Lines Completed</p>
+<div class="flex items-end gap-2">
+<p class="text-3xl font-bold text-slate-900">13</p>
+<p class="text-sm text-slate-400 mb-1">/ 17</p>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 mt-3">
+<div class="bg-green-500 h-1.5 rounded-full" style="width: 76%"></div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 border border-border shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Inversion Data</p>
+<p class="text-3xl font-bold text-slate-900">65%</p>
+<p class="text-xs text-slate-400 mt-1">Uploaded &amp; Processed</p>
+</div>
+<div class="bg-white rounded-xl p-5 border border-border shadow-sm">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-2">Remaining Lines</p>
+<p class="text-3xl font-bold text-orange-500">4</p>
+<p class="text-xs text-slate-400 mt-1">Needs attention</p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<section class="scroll-mt-8 flex flex-col h-full" id="equipment">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-orange-100 text-orange-700 rounded-lg">
+<span class="material-symbols-outlined text-xl">precision_manufacturing</span>
+</div>
+<h2 class="text-xl font-bold text-primary">Equipment</h2>
+</div>
+<div class="bg-surface rounded-2xl border border-border shadow-sm flex-1 p-6">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Deployed Assets</h4>
+<div class="space-y-4">
+<div class="flex gap-4 items-start p-3 bg-slate-50 rounded-lg border border-slate-100">
+<div class="bg-white p-2 rounded shadow-sm border border-slate-100 text-slate-500">
+<span class="material-symbols-outlined">router</span>
+</div>
+<div>
+<p class="font-semibold text-sm text-slate-900">IRIS / Walcer System</p>
+<p class="text-xs text-slate-500 mt-1">20x Receiver, 2x Transmitter, 2x Generator, 2x CM</p>
+</div>
+</div>
+<div class="flex gap-4 items-start p-3 bg-slate-50 rounded-lg border border-slate-100">
+<div class="bg-white p-2 rounded shadow-sm border border-slate-100 text-slate-500">
+<span class="material-symbols-outlined">cable</span>
+</div>
+<div>
+<p class="font-semibold text-sm text-slate-900">Cabling &amp; Electrodes</p>
+<p class="text-xs text-slate-500 mt-1">Stainless steel Electrodes, Dipole Wire, Power Wire</p>
+</div>
+</div>
+</div>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-8 mb-4">Vehicle Status</h4>
+<div class="grid grid-cols-2 gap-3">
+<div class="text-center p-3 border border-border rounded-lg bg-white">
+<span class="material-symbols-outlined text-green-500 mb-1">check_circle</span>
+<p class="text-xs font-medium text-slate-700">Truck A1</p>
+</div>
+<div class="text-center p-3 border border-border rounded-lg bg-white">
+<span class="material-symbols-outlined text-green-500 mb-1">check_circle</span>
+<p class="text-xs font-medium text-slate-700">Truck B2</p>
+</div>
+</div>
+</div>
+</section>
+<section class="scroll-mt-8 flex flex-col h-full" id="crew">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-purple-100 text-purple-700 rounded-lg">
+<span class="material-symbols-outlined text-xl">groups</span>
+</div>
+<h2 class="text-xl font-bold text-primary">Crew List</h2>
+</div>
+<div class="bg-surface rounded-2xl border border-border shadow-sm flex-1 overflow-hidden flex flex-col">
+<div class="p-6 pb-2">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Leadership</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">RM</div>
+<div>
+<p class="text-sm font-semibold text-slate-900">Riaz Mirza</p>
+<p class="text-xs text-slate-500">Geophysicist</p>
+</div>
+<a class="ml-auto text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 px-2 py-1 rounded transition-colors" href="tel:9052525922">Call</a>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">TF</div>
+<div>
+<p class="text-sm font-semibold text-slate-900">Tony French</p>
+<p class="text-xs text-slate-500">VP Operations</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">MS</div>
+<div>
+<p class="text-sm font-semibold text-slate-900">Mirza Shahbaz PM</p>
+<p class="text-xs text-slate-500">Project Manager</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-50 p-6 border-t border-slate-100 mt-auto flex-1">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">GeoTechs On Site</h4>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">M. Rizwan</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">Wajid Iqbal</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">Sajjad Ahmad</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">M. Ramiz</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">Ayub Khan</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700">Mulazim Hussain</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="scroll-mt-8" id="daily-log">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-red-100 text-red-700 rounded-lg">
+<span class="material-symbols-outlined text-xl">history</span>
+</div>
+<h2 class="text-xl font-bold text-primary">Daily Activity Logs</h2>
+</div>
+<div class="flex gap-2">
+<span class="text-xs text-slate-500 self-center mr-2">Showing 5 of 10 days</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border bg-white text-slate-500 hover:bg-slate-50 disabled:opacity-50">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-border bg-white text-slate-500 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="bg-surface rounded-2xl border border-border shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4 font-semibold w-16 text-center">Day</th>
+<th class="px-6 py-4 font-semibold w-32">Date</th>
+<th class="px-6 py-4 font-semibold min-w-[300px]">Description</th>
+<th class="px-6 py-4 font-semibold text-center">Area</th>
+<th class="px-6 py-4 font-semibold text-center">Dipoles</th>
+<th class="px-6 py-4 font-semibold text-center">Status</th>
+<th class="px-6 py-4 font-semibold text-right">Health</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-center font-bold text-slate-400">1</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-500">12/1/2025</td>
+<td class="px-6 py-4">
+<p class="text-slate-900 line-clamp-2 hover:line-clamp-none transition-all cursor-pointer">The IP crew mobilized from Mahad ad Dahab to the city of Al Amoah and settled down in the hotel...</p>
+</td>
+<td class="px-6 py-4 text-center text-xs text-slate-500">Al Amoah</td>
+<td class="px-6 py-4 text-center text-slate-300">-</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-500 uppercase">Mobilization</span>
+</td>
+<td class="px-6 py-4 text-right"><span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-center font-bold text-slate-400">2</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-500">12/2/2025</td>
+<td class="px-6 py-4">
+<p class="text-slate-900 line-clamp-2 hover:line-clamp-none transition-all cursor-pointer">The crew held a morning safety meeting then travelled to the grid to prepare the Infinite pole...</p>
+</td>
+<td class="px-6 py-4 text-center text-xs text-slate-500">Al Amoah</td>
+<td class="px-6 py-4 text-center text-slate-300">-</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-500 uppercase">Prep</span>
+</td>
+<td class="px-6 py-4 text-right"><span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span></td>
+</tr>
+<tr class="bg-blue-50/30 hover:bg-blue-50/50 transition-colors border-l-4 border-l-accent">
+<td class="px-6 py-4 text-center font-bold text-accent">4</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-500">12/4/2025</td>
+<td class="px-6 py-4">
+<p class="text-slate-900 line-clamp-2 hover:line-clamp-none transition-all cursor-pointer">The crew travelled to the grid set up receivers and completed survey over Line ON. The crew also setup...</p>
+</td>
+<td class="px-6 py-4 text-center text-xs text-slate-500">Al Amoah</td>
+<td class="px-6 py-4 text-center font-bold text-slate-900">22</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-accent/10 text-accent uppercase border border-accent/20">Line ON Done</span>
+</td>
+<td class="px-6 py-4 text-right"><span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span></td>
+</tr>
+<tr class="bg-red-50 hover:bg-red-100/50 transition-colors">
+<td class="px-6 py-4 text-center font-bold text-red-400">5</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-500">12/5/2025</td>
+<td class="px-6 py-4">
+<span class="font-bold text-red-600 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">hotel</span>
+                                                Rest Day
+                                            </span>
+</td>
+<td class="px-6 py-4 text-center text-xs text-slate-500">-</td>
+<td class="px-6 py-4 text-center text-slate-300">-</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-red-100 text-red-600 uppercase border border-red-200">Off</span>
+</td>
+<td class="px-6 py-4 text-right"><span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-center font-bold text-slate-400">6</td>
+<td class="px-6 py-4 font-mono text-xs text-slate-500">12/6/2025</td>
+<td class="px-6 py-4">
+<p class="text-slate-900 line-clamp-2 hover:line-clamp-none transition-all cursor-pointer">A safety meeting was held in the morning after which the team read the first receiver spread of Line 400N...</p>
+</td>
+<td class="px-6 py-4 text-center text-xs text-slate-500">Al Amoah</td>
+<td class="px-6 py-4 text-center font-bold text-slate-900">22</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase border border-green-200">Progress</span>
+</td>
+<td class="px-6 py-4 text-right"><span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>
